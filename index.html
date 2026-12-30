@@ -14,10 +14,23 @@
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="25"><stop offset=".12" stop-color="#2a0730" stop-opacity=".5"/><stop offset=".5" stop-color="#2a0730" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".34"/></radialGradient>
+    <linearGradient id="g-loop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6f7df5"/><stop offset=".45" stop-color="#3341cb"/><stop offset="1" stop-color="#1a2388"/></linearGradient>
+    <linearGradient id="g-tail" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a2388"/><stop offset="1" stop-color="#4a59e2"/></linearGradient>
+    <linearGradient id="g-berry" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2497d"/><stop offset="1" stop-color="#9c1141"/></linearGradient>
+    <linearGradient id="g-paper-l" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#bcd5f1"/></linearGradient>
+    <linearGradient id="g-paper-r" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#cadff6"/></linearGradient>
+    <linearGradient id="g-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7dbb8f"/><stop offset="1" stop-color="#23634a"/></linearGradient>
+    <linearGradient id="g-snow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3eefb"/></linearGradient>
+  </defs>
   <symbol id="blossom" viewBox="-26 -26 52 52">
-    <g class="petals"><circle cy="-13" r="11.5"/><circle cx="12.4" cy="-4" r="11.5"/><circle cx="7.6" cy="10.5" r="11.5"/><circle cx="-7.6" cy="10.5" r="11.5"/><circle cx="-12.4" cy="-4" r="11.5"/><circle r="9"/></g>
-    <circle class="heart" r="5"/>
+    <g class="petals"><circle cy="-13" r="11.5"/><circle cx="12.4" cy="-4" r="11.5"/><circle cx="7.6" cy="10.5" r="11.5"/><circle cx="-7.6" cy="10.5" r="11.5"/><circle cx="-12.4" cy="-4" r="11.5"/></g>
+    <g class="shade" fill="url(#g-shade)"><circle cy="-13" r="11"/><circle cx="12.4" cy="-4" r="11"/><circle cx="7.6" cy="10.5" r="11"/><circle cx="-7.6" cy="10.5" r="11"/><circle cx="-12.4" cy="-4" r="11"/></g>
+    <g class="stamen"><path d="M0 0V-12M0 0 11.4-3.7M0 0 7 9.7M0 0-7 9.7M0 0-11.4-3.7"/><circle cy="-12" r="1.7"/><circle cx="11.4" cy="-3.7" r="1.7"/><circle cx="7" cy="9.7" r="1.7"/><circle cx="-7" cy="9.7" r="1.7"/><circle cx="-11.4" cy="-3.7" r="1.7"/></g>
+    <circle class="heart" r="4.4"/>
   </symbol>
+  <symbol id="leaf" viewBox="0 0 60 100"><path fill="url(#g-leaf)" d="M30 100C-4 66 4 26 30 0c26 26 34 66 0 100z"/><path fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" d="M30 96V14M30 70 16 54M30 70l14-16M30 48 19 35M30 48l11-13"/></symbol>
   <clipPath id="blossom-clip" clipPathUnits="objectBoundingBox">
     <circle cx=".5" cy=".25" r=".25"/><circle cx=".738" cy=".423" r=".25"/><circle cx=".647" cy=".702" r=".25"/><circle cx=".353" cy=".702" r=".25"/><circle cx=".262" cy=".423" r=".25"/><circle cx=".5" cy=".5" r=".27"/>
   </clipPath>
@@ -29,26 +42,27 @@
     <span class="ribbon ribbon-v"></span><span class="ribbon ribbon-h"></span>
     <button class="gift" type="button" data-next>
       <svg class="bow" viewBox="0 0 240 150" aria-hidden="true">
-        <path class="tail" d="M112 78 74 146l24-8 12 12 18-66zM128 78l38 68-24-8-12 12-18-66z"/>
-        <path class="loop" d="M118 72C92 20 40-4 18 18c-24 24 6 78 100 62zM122 72c26-52 78-76 100-54 24 24-6 78-100 62z"/>
+        <path class="tail" fill="url(#g-tail)" d="M112 78 74 146l24-8 12 12 18-66zM128 78l38 68-24-8-12 12-18-66z"/>
+        <path class="loop" fill="url(#g-loop)" d="M118 72C92 20 40-4 18 18c-24 24 6 78 100 62zM122 72c26-52 78-76 100-54 24 24-6 78-100 62z"/>
         <path class="fold" d="M106 70C84 46 58 32 42 38c-10 8 14 34 64 36zM134 70c22-24 48-38 64-32 10 8-14 34-64 36z"/>
-        <rect class="knot" x="101" y="54" width="38" height="38" rx="13"/>
+        <path class="shine" d="M24 30C40 10 78 26 104 56M216 30c-16-20-54-4-80 26M30 74c18 14 44 8 66 2M210 74c-18 14-44 8-66 2"/>
+        <rect class="knot" fill="url(#g-loop)" x="101" y="54" width="38" height="38" rx="13"/>
       </svg>
-      <span class="tag">Хайрдаа шинэ оны мэнд хүргэе</span>
+      <span class="tag"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#blossom"/></svg>Хайрдаа шинэ оны мэнд хүргэе</span>
     </button>
   </section>
 
-  <section class="page pink bleed" aria-label="1">
+  <section class="page bank" aria-label="1">
     <figure class="photo" style="--pos:50% 32%"><img src="img/square.webp" width="855" height="1200" alt="Төгсөлтийн өдөр, цэцгийн баглаа барьсан хоёулаа" loading="lazy"></figure>
     <div class="text big"><p>Хайрдаа шинэ жилийн мэнд хүргэе! ❤️</p></div>
   </section>
 
-  <section class="page navy bleed" aria-label="2">
+  <section class="page night melt-down" aria-label="2">
     <figure class="photo" style="--pos:45% 30%"><img src="img/night.webp" width="1100" height="1117" alt="Шөнийн хотын гэрэлтэй цонхны дэргэд" loading="lazy"></figure>
     <div class="text"><p>Юуны түрүүнд, энэ жил цуг шинэ оноо гаргаж чадаагүйд хайрыгаа үнэхээр уучлаарай.</p></div>
   </section>
 
-  <section class="page blue text-first" aria-label="3">
+  <section class="page dusk text-first melt-up" aria-label="3">
     <div class="text"><p>Цуг шинэ оноо гаргаад "Шинэ жилийн мэнд" гээд тэврэхийг маш их хүсэж байсан юмсан. Хамт байхгүй ч гэсэн дотроо бол үргэлж хайртайгаа л цуг байгаа шүү.</p></div>
     <figure class="photo" style="--pos:50% 0%"><img src="img/hands.webp" width="1100" height="1172" alt="Шөнийн концерт дээр гар барьсан хоёулаа" loading="lazy"></figure>
   </section>
@@ -58,12 +72,12 @@
     <div class="text big"><p>Энэ жил миний хажууд байсанд баярлалаа.</p></div>
   </section>
 
-  <section class="page berry text-first" aria-label="5">
+  <section class="page wine text-first melt-up" aria-label="5">
     <div class="text"><p>Намайг ойлгож, тэвчиж, инээлгэж, хэцүү үед минь хүч өгдөгт чинь би үргэлж талархаж явдаг. Тэр болгон хэлж чаддаггүй ч чи минь надад үнэхээр их үнэ цэнтэй юм шүү хөөрхнөө.</p></div>
     <figure class="photo" style="--pos:60% 18%"><img src="img/side.webp" width="943" height="1200" alt="Мөрөн дээр минь түшээд сууж байгаа нь" loading="lazy"></figure>
   </section>
 
-  <section class="page white" aria-label="6">
+  <section class="page ice" aria-label="6">
     <div class="text big"><p>Чи бол хамгийн эгдүүтэй нь.</p></div>
     <div class="album">
       <button type="button" data-zoom><img src="img/library.webp" width="828" height="1000" alt="Номын тавиурын өмнө, нарны гэрэлд" loading="lazy"></button>
@@ -102,19 +116,29 @@
     <div class="text big"><p>Чамдаа маш их хайртай шүү, үнсий хөөрхнөө.</p></div>
     <button type="button" class="bouquet" aria-label="Цэцгийн баглааг дэлгээх">
       <svg class="wrap" viewBox="0 0 300 330" aria-hidden="true">
-        <path class="paper-back" d="M18 96 92 60l58 22 58-22 74 36-92 164h-80z"/>
-        <path class="paper" d="M18 96c44 34 88 50 132 52l-26 116h-14zM282 96c-44 34-88 50-132 52l26 116h14z"/>
-        <path class="paper-mid" d="M150 148 96 122l28 142h52l28-142z"/>
-        <path class="stems" d="M122 262l-20 62h96l-20-62z"/>
-        <path class="tie" d="M112 252h76v20h-76z"/><path class="tie" d="M150 262c-36-32-70-22-64 0s34 20 64 0z"/><path class="tie" d="M150 262c36-32 70-22 64 0s-34 20-64 0z"/><circle class="tie" cx="150" cy="262" r="11" stroke="#fff" stroke-width="2"/>
+        <path fill="url(#g-paper-l)" d="M10 100 60 52l40 26 50-34 50 34 40-26 50 48-98 162h-84z"/>
+        <path fill="#fff" fill-opacity=".75" d="M34 104 84 66l66 30 66-30 50 38-84 158h-64z"/>
+        <path fill="#f4f9ff" d="M126 258h48l22 60c-26 8-66 8-92 0z"/><path fill="none" stroke="#b9d1ee" stroke-width="2" d="M138 266l-10 52M150 266v55M162 266l10 52"/>
       </svg>
       <span class="flowers"></span>
       <span class="center"><img src="img/kiss.webp" width="1100" height="1065" alt="Духан дээр нь үнсэж байгаа нь" loading="lazy"></span>
+      <svg class="wrap front" viewBox="0 0 300 330" aria-hidden="true">
+        <path fill="url(#g-paper-l)" d="M10 100c40 46 88 76 146 92l-14 72h-32z"/>
+        <path fill="url(#g-paper-r)" d="M290 100c-36 52-92 86-164 100l-6 64h70z"/>
+        <path fill="none" stroke="#e9b949" stroke-width="2.4" d="M12 101c40 45 86 74 142 90M288 101c-35 50-90 85-160 98"/>
+        <path fill="url(#g-berry)" d="M146 258c-22-34-66-38-68-14s36 32 68 18zM154 258c22-34 66-38 68-14s-36 32-68 18z"/>
+        <path fill="url(#g-berry)" d="M146 262c-10 22-24 38-42 50l20 0 8 14c14-18 22-38 24-62zM154 262c10 22 24 38 42 50l-20 0-8 14c-14-18-22-38-24-62z"/>
+        <rect x="138" y="247" width="24" height="24" rx="9" fill="#cf2f66"/>
+      </svg>
       <span class="hint">Баглааг дараарай</span>
     </button>
   </section>
 </main>
 
+<svg class="ground" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#c9def6" d="M0 34C46 6 92 8 140 26s92 16 138-6 84-14 122 6v74H0z"/>
+  <path fill="url(#g-snow)" d="M0 44c40-16 84-14 124 0s86 20 132 4 98-22 144-6v58H0z"/>
+</svg>
 <nav class="bar" aria-label="Хуудас" hidden>
   <button type="button" id="prev" aria-label="Өмнөх хуудас"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="garland" role="img"></div>

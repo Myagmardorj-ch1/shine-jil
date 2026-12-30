@@ -1,6 +1,7 @@
 const pages = [...document.querySelectorAll('.page')];
 const bar = document.querySelector('.bar');
 const garland = document.querySelector('.garland');
+const ground = document.querySelector('.ground');
 const next = document.getElementById('next');
 const zoom = document.getElementById('zoom');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,6 +16,8 @@ const warm = i => pages[i]?.querySelectorAll('img').forEach(img => { img.loading
 
 function paint() {
   bar.hidden = at === 0;
+  ground.classList.toggle('away', at === 0);
+  ground.style.setProperty('--snow', at); // хуудас бүрт цас зузаарна
   bar.classList.toggle('last', at === last);
   next.setAttribute('aria-label', at === last ? 'Эхнээс нь үзэх' : 'Дараагийн хуудас');
   garland.setAttribute('aria-label', `${last} хуудсаас ${at}`);
@@ -22,7 +25,7 @@ function paint() {
     f.classList.toggle('got', i < at);
     f.classList.toggle('now', i === at - 1);
   });
-  Snow.tint = pages[at].matches('.white, .sky') ? 'blue' : 'white';
+  Snow.tint = pages[at].matches('.ice, .sky, .bank') ? 'blue' : 'white';
   Snow.words = pages[at].querySelector('.text p, .tag');
   warm(at); warm(at + 1);
 }
@@ -77,11 +80,20 @@ function burst(x, y, n) {
   }
 }
 
+// Бэлгийн тууз тайлагдана
+function untie() {
+  if (calm.matches) return;
+  const o = { duration: 760, easing: 'cubic-bezier(.5,0,.8,.4)' };
+  document.querySelector('.bow').animate({ scale: ['1', '1.12', '.2'], rotate: ['0deg', '-8deg', '30deg'], opacity: [1, 1, 0] }, o);
+  document.querySelector('.ribbon-v').animate({ translate: ['0 0', '0 110%'] }, o);
+  document.querySelector('.ribbon-h').animate({ translate: ['0 0', '110% 0'] }, o);
+}
+
 // Дарах: баруун тал нь урагш, зүүн захын хэсэг нь буцна.
 let swiped = false;
 document.getElementById('book').addEventListener('click', e => {
   if (swiped) { swiped = false; return; }
-  if (e.target.closest('[data-next]')) { forward(); return; }
+  if (e.target.closest('[data-next]')) { untie(); forward(); return; }
   if (e.target.closest('button')) return;
   if (e.clientX < innerWidth * .28) back();
   else if (at < last) forward();
@@ -136,12 +148,16 @@ document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click'
 }));
 zoom.addEventListener('click', () => zoom.close());
 
-// Баглаа: [x%, y%, өргөн%, дэлбээ, гол]
+// Навч: [x%, y%, өргөн%, эргэлт], цэцэг: [x%, y%, өргөн%, дэлбээ]
 const bouquet = document.querySelector('.bouquet');
-const spots = [[17, 27, 30, '#b81d52'], [83, 27, 30, '#b81d52'], [30, 10, 27, '#f8e88c'], [70, 10, 27, '#f8e88c'], [50, 4, 25, '#2430a8'],
-  [8, 41, 22, '#f8e88c'], [92, 41, 22, '#f8e88c'], [24, 49, 28, '#2430a8'], [76, 49, 28, '#2430a8'], [50, 58, 26, '#b81d52'], [50, 30, 34, '#b81d52']];
-document.querySelector('.flowers').innerHTML = spots.map(([x, y, w, p], n) =>
-  `<i style="left:${x}%;top:${y}%;width:${w}%;--n:${n};--p:${p}">${blossom}</i>`).join('');
+const leaves = [[6, 22, 15, -58], [94, 22, 15, 58], [22, 2, 15, -30], [78, 2, 15, 30], [38, -5, 14, -10], [63, -5, 14, 12], [2, 42, 14, -84], [98, 42, 14, 84]];
+const spots = [[17, 24, 31, '#c8275f'], [83, 24, 31, '#c8275f'], [31, 7, 28, '#f7dd6b'], [69, 7, 28, '#f7dd6b'], [50, 1, 27, '#3a49d1'],
+  [8, 41, 24, '#f49ab8'], [92, 41, 24, '#f49ab8'], [24, 52, 29, '#3a49d1'], [76, 52, 29, '#3a49d1'], [50, 60, 28, '#f7dd6b'], [50, 30, 36, '#f49ab8']];
+const pearls = [[25, 14], [75, 14], [41, -2], [59, -2], [9, 31], [91, 31], [14, 50], [86, 50], [2, 34], [98, 34]];
+document.querySelector('.flowers').innerHTML =
+  leaves.map(([x, y, w, a]) => `<b class="leaf" style="left:${x}%;top:${y}%;width:${w}%;rotate:${a}deg"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#leaf"/></svg></b>`).join('') +
+  spots.map(([x, y, w, p], n) => `<i style="left:${x}%;top:${y}%;width:${w}%;--n:${n};--p:${p}">${blossom}</i>`).join('') +
+  pearls.map(([x, y]) => `<b class="pearl" style="left:${x}%;top:${y}%"></b>`).join('');
 bouquet.addEventListener('click', () => {
   if (bouquet.classList.contains('open')) { const r = middle(bouquet); burst(r[0], r[1] * .85, 14); return; }
   bouquet.classList.add('open');
