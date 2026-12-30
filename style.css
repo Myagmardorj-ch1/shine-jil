@@ -70,8 +70,8 @@ svg path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;str
 .faces img{position:absolute;inset:0;clip-path:url(#blossom-clip);opacity:0;scale:.55;rotate:-40deg;transition:opacity .3s,scale .55s cubic-bezier(.3,1.5,.5,1),rotate .55s ease-out}
 .faces .on{opacity:1;scale:1;rotate:0deg}
 .moods .text p{font-size:clamp(1.55rem,7vw,2.3rem);line-height:1.5}
-.word{padding:4px 2px;text-decoration:underline wavy 2px var(--berry);text-underline-offset:6px;border-radius:8px}
-.word[aria-pressed=true]{background:var(--blue);color:#fff;text-decoration:none;padding:4px 12px}
+.word{padding:4px 12px;border-radius:8px;background:rgb(255 255 255/.55);transition:background .25s,color .25s}
+.word[aria-pressed=true]{background:var(--blue);color:#fff}
 
 /* нээлт */
 .cover,.finale{background:var(--pink) url(img/brocade.svg) 50% 50%/180px}
